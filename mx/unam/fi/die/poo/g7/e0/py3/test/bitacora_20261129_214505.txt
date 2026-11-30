@@ -1,0 +1,30 @@
+=== BITÁCORA DE SIMULACIÓN HOSPITALARIA ===
+Fecha y hora de inicio: 2026-11-29 21:44:59
+Fecha y hora de finalización: 2026-11-29 21:45:05
+--- EVENTOS REGISTRADOS DURANTE LA SIMULACIÓN ---
+[21:44:59] Iniciando simulación hospitalaria...
+[21:44:59] Médico Dra. López inicia consulta de Sofía Méndez.
+[21:44:59] Médico Dr. Ramírez inicia consulta de Lucía Navarro.
+[21:45:01] Médico Dra. López finaliza consulta de Sofía Méndez.
+[21:45:01] Médico Dr. Ramírez finaliza consulta de Lucía Navarro.
+[21:45:01] Sofía Méndez requiere tratamiento.
+[21:45:01] Lucía Navarro requiere tratamiento.
+[21:45:01] Médico Dra. López inicia consulta de Diego Herrera.
+[21:45:01] Enfermero Lic. Pérez inicia tratamiento de Sofía Méndez.
+[21:45:01] Enfermero Lic. Gómez inicia tratamiento de Lucía Navarro.
+[21:45:03] Médico Dra. López finaliza consulta de Diego Herrera.
+[21:45:03] Diego Herrera requiere tratamiento.
+[21:45:03] Enfermero Lic. Pérez finaliza tratamiento de Sofía Méndez.
+[21:45:03] Sofía Méndez finaliza su atención.
+[21:45:03] Enfermero Lic. Pérez inicia tratamiento de Diego Herrera.
+[21:45:03] Enfermero Lic. Gómez finaliza tratamiento de Lucía Navarro.
+[21:45:03] Lucía Navarro finaliza su atención.
+[21:45:05] Enfermero Lic. Pérez finaliza tratamiento de Diego Herrera.
+[21:45:05] Diego Herrera finaliza su atención.
+[21:45:05] Simulación finalizada con éxito.
+
+--- RESUMEN DE PACIENTES ---
+Pacientes atendidos: 3/3
+- Sofía Méndez (General): Atención finalizada
+- Diego Herrera (General): Atención finalizada
+- Lucía Navarro (Cardiología): Atención finalizada
