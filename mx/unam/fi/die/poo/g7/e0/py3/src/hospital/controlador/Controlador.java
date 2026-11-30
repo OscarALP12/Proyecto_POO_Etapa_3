@@ -27,10 +27,12 @@ public class Controlador {
     configurarTimer();
   }
 
+  // Método para configurar el Timer que refresca periódicamente el estado y los eventos de la simulación
   private void configurarTimer() {
     this.timerEventos = new Timer(200, e -> refrescarEstadoYEventos());
   }
 
+  // Inicializamos el sistema para controlar la simulación y la interacción con la vista
   public void iniciarSimulacion() {
     if (simulacion.isEjecutando()) {
       return;
@@ -45,6 +47,7 @@ public class Controlador {
     timerEventos.start();
   }
 
+  // Detenemos la simulación y actualizamos la vista en consecuencia
   public void detenerSimulacion() {
     if (!simulacion.isEjecutando()) {
       return;
@@ -54,11 +57,13 @@ public class Controlador {
     simulacion.detener();
   }
 
+  // Método para exportar la bitácora de la simulación a un archivo de texto
   public void exportarBitacora(String directorioDestino) {
     String ruta = (directorioDestino == null || directorioDestino.isBlank())
         ? directorioBitacorasPorDefecto
         : directorioDestino;
 
+    // Generamos la bitácora en el directorio especificado o en el directorio por defecto
     try {
       File archivo = simulacion.exportarBitacoraTxt(ruta);
       vista.mostrarMensaje("Bitácora exportada en: " + archivo.getAbsolutePath());
@@ -67,18 +72,22 @@ public class Controlador {
     }
   }
 
+  // Método para obtener todos los nuevos eventos de la simulación desde el último índice registrado y actualizar la vista en consecuencia (Se va actualizando cada 200 milisegundos mediante el Timer configurado)
   private void refrescarEstadoYEventos() {
+    // Obtenemos los nuevos eventos desde el último índice registrado y los mostramos en la vista
     List<String> nuevosEventos = simulacion.obtenerEventosDesde(ultimoIndiceEvento);
     if (!nuevosEventos.isEmpty()) {
       vista.agregarEventos(nuevosEventos);
       ultimoIndiceEvento += nuevosEventos.size();
     }
 
+    // Si la simulación ha terminado y aún no se ha notificado el cierre, actualizamos la vista y detenemos el Timer
     if (!simulacion.isEjecutando() && !cierreNotificado) {
       cierreNotificado = true;
       timerEventos.stop();
       vista.setSimulacionEnCurso(false);
 
+      // Mostramos un mensaje en la vista indicando si la simulación finalizó correctamente o con observaciones (mediante el botón de detener o alguna excepción)
       if (simulacion.isFinalizadaOk()) {
         vista.mostrarMensaje("Simulación finalizada correctamente.");
       } else {

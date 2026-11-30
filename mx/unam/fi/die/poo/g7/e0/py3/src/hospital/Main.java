@@ -28,10 +28,10 @@ public class Main {
       // Creamos el personal de enfermería utilizando los constructores reales de tus subclases de Enfermero
       Enfermero jefeEnfermeria = new JefeEnfermeria("Lic. Pérez", "ENF-001", "General", "Hospital General");
       Enfermero enfermeroCardio = new EnfermeroEspecialista("Lic. Gómez", "ENF-002", "Cardiología", "Hospital General");
-      registrarSiNoNulo(medicoGeneral, sistema);
-      registrarSiNoNulo(medicoCardio, sistema);
-      registrarSiNoNulo(jefeEnfermeria, sistema);
-      registrarSiNoNulo(enfermeroCardio, sistema);
+      medicoGeneral.registroEnSistema(sistema);
+      sistema.registroMedico(medicoCardio);
+      jefeEnfermeria.registroEnSistema(sistema);
+      sistema.registroEnfermero(enfermeroCardio);
 
       // Creamos los pacientes
       PacienteGeneral pacienteGeneral1 = new PacienteGeneral("Sofía Méndez", "Malestar general");
@@ -40,7 +40,7 @@ public class Main {
           "Lucía Navarro", "Cardiología", "Taquicardia"
       );
 
-      sistema.registroPaciente(pacienteGeneral1);
+      pacienteGeneral1.registroEnSistema(sistema);
       sistema.registroPaciente(pacienteGeneral2);
       sistema.registroPaciente(pacienteCardio);
 
@@ -57,17 +57,5 @@ public class Main {
 
       vista.setVisible(true);
     });
-  }
-
-  private static void registrarSiNoNulo(Medico medico, Sistema sistema) {
-    if (medico != null) {
-      medico.registroEnSistema(sistema);
-    }
-  }
-
-  private static void registrarSiNoNulo(Enfermero enfermero, Sistema sistema) {
-    if (enfermero != null) {
-      enfermero.registroEnSistema(sistema);
-    }
   }
 }

@@ -22,12 +22,14 @@ public class Vista extends JFrame {
 
   private Controlador controlador;
 
+  // Creamos los componentes de la interfaz de usuario: botones de control, etiqueta de estado y área de texto con los eventos
   private final JButton btnIniciar = new JButton("Iniciar simulación");
   private final JButton btnDetener = new JButton("Detener");
   private final JButton btnExportar = new JButton("Exportar bitácora");
   private final JLabel lblEstado = new JLabel("Estado: Lista");
   private final JTextArea areaEventos = new JTextArea();
 
+  // Constructor de la vista que recibe el título del hospital y configura la interfaz de usuario incluyendo los componentes y las acciones asociadas
   public Vista(String tituloHospital) {
     super("Simulación Hospitalaria - " + tituloHospital);
     inicializarComponentes();
@@ -38,13 +40,14 @@ public class Vista extends JFrame {
     this.controlador = controlador;
   }
 
+  // Método para inicializar los componentes de la interfaz de usuario y configurar el diseño de la ventana
   private void inicializarComponentes() {
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setSize(760, 500);
     setLocationRelativeTo(null);
     setLayout(new BorderLayout(10, 10));
 
-    // Panel superior: botones de control
+    // Header con los botones de control
     JPanel panelControles = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
     panelControles.setBorder(BorderFactory.createEmptyBorder(5, 8, 0, 8));
     btnDetener.setEnabled(false);
@@ -55,7 +58,7 @@ public class Vista extends JFrame {
     panelControles.add(btnExportar);
     add(panelControles, BorderLayout.NORTH);
 
-    // Panel central: bitácora en vivo
+    // Body con la bitácora en vivo
     areaEventos.setEditable(false);
     areaEventos.setFont(new Font("Monospaced", Font.PLAIN, 13));
     areaEventos.setLineWrap(true);
@@ -67,25 +70,29 @@ public class Vista extends JFrame {
     );
     add(scrollEventos, BorderLayout.CENTER);
 
-    // Barra inferior: estado actual
+    // Footer con la barra de estado actual
     JPanel panelEstado = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
     panelEstado.add(lblEstado);
     add(panelEstado, BorderLayout.SOUTH);
   }
 
+  // Método para configurar las acciones de los botones de la interfaz de usuario
   private void configurarAcciones() {
+    // Acción para el botón de iniciar simulación
     btnIniciar.addActionListener(e -> {
       if (controlador != null) {
         controlador.iniciarSimulacion();
       }
     });
 
+    // Acción para el botón de detener simulación
     btnDetener.addActionListener(e -> {
       if (controlador != null) {
         controlador.detenerSimulacion();
       }
     });
 
+    // Acción para el botón de exportar bitácora
     btnExportar.addActionListener(e -> {
       if (controlador != null) {
         JFileChooser selector = new JFileChooser();
